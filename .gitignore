@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Screen recordings & frame extracts
+*.mp4
+*.avi
+*.mov
+*.mkv
+frames/
+
+# Backup files
+backup_src/
+
+# Extra/unused GLB files (the actual model is in public/)
+node_0*.glb
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
