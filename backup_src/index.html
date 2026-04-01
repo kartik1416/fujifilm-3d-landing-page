@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUJIFILM X-H2 | Redefine Resolution</title>
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">FUJIFILM</div>
+      <div class="loader-bar-track"><div class="loader-bar" id="loader-bar"></div></div>
+      <div class="loader-text" id="loader-text">Loading 3D Experience...</div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas (fixed behind everything) -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-logo"><span class="logo-fuji">FUJIFILM</span></div>
+    <div class="nav-links">
+      <a href="#hero">Overview</a>
+      <a href="#sensor">Sensor</a>
+      <a href="#video">Video</a>
+      <a href="#ibis">IBIS</a>
+      <a href="#explore">Explore</a>
+    </div>
+    <a href="#explore" class="nav-cta">Experience 3D</a>
+  </nav>
+
+  <!-- SCROLL SECTIONS
+       Each "story beat" has:
+       1. A transition zone (empty, camera moves)
+       2. A content zone (text appears while camera holds)
+       The total scroll height drives a SINGLE master timeline.
+  -->
+  <main id="scroll-container">
+
+    <!-- BEAT 1: Hero — Camera sweeps in, text appears on left -->
+    <section class="beat" id="hero">
+      <div class="beat-content hero-content" id="hero-text">
+        <div class="tag">X SERIES FLAGSHIP</div>
+        <h2 class="sub-heading">Always shoot like a</h2>
+        <h1 class="big-heading">Pro<span class="accent">.</span></h1>
+        <p class="body-text">
+          The FUJIFILM X-H2 pushes the boundaries with a groundbreaking 40.2MP sensor, internal 8K video, and 7-stop IBIS — all in a weather-sealed body.
+        </p>
+        <a href="#sensor" class="btn-primary">Discover More</a>
+      </div>
+      <div class="scroll-prompt" id="scroll-prompt">
+        <span>Scroll to explore</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- BEAT 2: Transition zone — camera rotates, hero text exits, Performance text enters right -->
+    <section class="beat" id="performance">
+      <div class="beat-content perf-content" id="perf-text">
+        <h2 class="sub-heading">Outstanding</h2>
+        <h1 class="big-heading accent">Perfor<br/>mance</h1>
+        <p class="body-text">
+          The X-H2 delivers blazing 15fps burst shooting with its X-Processor 5, a back-illuminated 40.2MP sensor, and lightning-fast autofocus that never misses.
+        </p>
+        <div class="perf-video-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>Watch the launch video</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 3: Camera zooms to top-down, "Power" section from left + feature specs right -->
+    <section class="beat" id="sensor">
+      <div class="beat-content power-content" id="power-text">
+        <div class="tag">IMAGE QUALITY</div>
+        <h2 class="sub-heading">Features that bring you</h2>
+        <h1 class="big-heading">Power<span class="accent">.</span></h1>
+        <p class="body-text">
+          The highest resolution APS-C sensor ever made. 40.2MP X-Trans CMOS 5 HR with 19 Film Simulation modes and 160MP pixel-shift multi-shot.
+        </p>
+      </div>
+      <div class="beat-content power-specs" id="power-specs">
+        <div class="spec-badge">
+          <span class="spec-badge-value">40.2<small>MP</small></span>
+          <span class="spec-badge-label">Resolution</span>
+        </div>
+        <div class="spec-badge">
+          <span class="spec-badge-value">14+<small>stops</small></span>
+          <span class="spec-badge-label">Dynamic Range</span>
+        </div>
+        <div class="spec-badge">
+          <span class="spec-badge-value">160<small>MP</small></span>
+          <span class="spec-badge-label">Pixel Shift</span>
+        </div>
+        <div class="spec-badge">
+          <span class="spec-badge-value">ISO<small>125</small></span>
+          <span class="spec-badge-label">Base Sensitivity</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 4: Camera shows rear/exploded view, "Autofocus" centered above camera -->
+    <section class="beat" id="video">
+      <div class="beat-content af-content" id="af-text">
+        <h1 class="big-heading center-text">Smart, speedy<br/><span class="accent">autofocus</span></h1>
+        <p class="body-text center-text">
+          Intelligent Hybrid AF with 425 points covers 100% of the frame. AI-powered subject detection tracks people, animals, birds, vehicles — even in -7EV darkness.
+        </p>
+      </div>
+    </section>
+
+    <!-- BEAT 5: Camera zooms to cinematic video angle, 8K specs -->
+    <section class="beat" id="ibis">
+      <div class="beat-content cinema-content" id="cinema-text">
+        <div class="tag">CINEMA-GRADE</div>
+        <h1 class="big-heading">8K<span class="accent"> 30p</span></h1>
+        <h2 class="sub-heading">Internal Recording</h2>
+        <p class="body-text">
+          First APS-C camera with 8K 30p internal recording. ProRes 422 HQ, F-Log2, and Full HD 240fps slow motion. 7-stop 5-axis IBIS for rock-steady handheld.
+        </p>
+        <div class="cinema-specs">
+          <div class="cinema-spec">
+            <div class="cinema-spec-val">4K<small> 60p</small></div>
+            <div class="cinema-spec-label">10-bit</div>
+          </div>
+          <div class="cinema-spec">
+            <div class="cinema-spec-val">240<small>fps</small></div>
+            <div class="cinema-spec-label">Slow Motion</div>
+          </div>
+          <div class="cinema-spec">
+            <div class="cinema-spec-val">7<small>stops</small></div>
+            <div class="cinema-spec-label">IBIS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 6: Camera returns to hero-like angle, "Explore in 3D" -->
+    <section class="beat" id="explore">
+      <div class="beat-content explore-content" id="explore-text">
+        <h1 class="big-heading">Interactive<br/><span class="accent">3D</span> gallery</h1>
+        <p class="body-text center-text">
+          Take control. Rotate, zoom, and examine every detail of the X-H2.
+        </p>
+        <button class="btn-primary btn-explore" id="btn-explore">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Explore
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Explore Mode Overlay -->
+  <div id="explore-overlay" class="explore-overlay hidden">
+    <div class="explore-controls">
+      <button id="btn-exit-explore" class="btn-outline btn-small">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Exit
+      </button>
+    </div>
+    <div class="explore-hint">Drag to rotate &bull; Scroll to zoom</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

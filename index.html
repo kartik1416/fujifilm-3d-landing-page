@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUJIFILM X-H2 | Redefine Resolution</title>
+  <meta name="theme-color" content="#e8e4e1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       LOADER
+  ════════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">FUJIFILM</div>
+      <div class="loader-bar-track">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-text" id="loader-text">Loading 3D Experience...</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       THREE.JS CANVAS
+       Fixed behind everything, z-index 1
+  ════════════════════════════════ -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- ════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="logo-fuji">X-H2</div>
+    <div class="nav-links">
+      <a href="#performance">Performance</a>
+      <a href="#sensor">Sensor</a>
+      <a href="#video">Video</a>
+      <a href="#ibis">Stabilisation</a>
+    </div>
+    <a href="#explore" class="nav-cta">Experience 3D</a>
+  </nav>
+
+  <!-- ════════════════════════════════
+       SCROLL PROMPT
+  ════════════════════════════════ -->
+  <div id="scroll-prompt" class="scroll-prompt">
+    <span>Scroll to explore</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+      <rect x="5.5" y="0.5" width="5" height="9" rx="2.5" stroke="currentColor"/>
+      <line x1="8" y1="14" x2="8" y2="23" stroke="currentColor" stroke-linecap="round"/>
+      <polyline points="5,20 8,23 11,20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT OVERLAYS
+       ALL are position:fixed (set in CSS via .story-text)
+       They live here, OUTSIDE <main>, so they never
+       participate in document flow / scroll.
+       GSAP controls opacity + translate on each one.
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- BEAT 1: Hero — left side -->
+  <div id="hero-text" class="story-text">
+    <div class="story-inner left">
+      <div class="tag">X Series Flagship</div>
+      <p class="sub-heading">Always shoot like a</p>
+      <h1 class="big-heading">Pro<span class="accent">.</span></h1>
+      <p class="body-text">
+        The FUJIFILM X-H2 pushes the boundaries with a groundbreaking 40.2MP sensor,
+        internal 8K video, and 7-stop IBIS — all in a weather-sealed body.
+      </p>
+      <a href="#performance" class="btn-primary">
+        Discover More
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- BEAT 2: Performance — right side -->
+  <div id="perf-text" class="story-text">
+    <div class="story-inner right">
+      <div class="tag">Speed &amp; Agility</div>
+      <p class="sub-heading">Outstanding</p>
+      <h2 class="big-heading">Perfor<span class="accent">-</span><br>mance</h2>
+      <p class="body-text">
+        15 FPS mechanical shutter. 40MP X-Trans CMOS 5 HR. Deep Learning AF 
+        that tracks people, animals and vehicles. The X-H2 reacts before you do.
+      </p>
+      <div class="perf-video-badge">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-opacity="0.3"/>
+          <polygon points="14,12 26,18 14,24" fill="currentColor"/>
+        </svg>
+        Watch performance reel
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 3: Sensor/Power — left side -->
+  <div id="power-text" class="story-text">
+    <div class="story-inner left">
+      <div class="divider"></div>
+      <div class="tag">Image Quality</div>
+      <p class="sub-heading">Features that bring you</p>
+      <h2 class="big-heading">Power<span class="accent">.</span></h2>
+      <p class="body-text">
+        The highest resolution APS-C sensor ever made. 40.2MP X-Trans CMOS 5 HR
+        with 19 Film Simulation modes and 160MP pixel-shift multi-shot.
+      </p>
+      <a href="#explore" class="btn-outline">Full Specifications</a>
+    </div>
+  </div>
+
+  <!-- BEAT 3: Spec badges — fixed bottom-right cluster -->
+  <div id="power-specs">
+    <div class="glass-card spec-badge">
+      <span class="spec-badge-value">40<small>MP</small></span>
+      <span class="spec-badge-label">Resolution</span>
+    </div>
+    <div class="glass-card spec-badge">
+      <span class="spec-badge-value">14<small>stops</small></span>
+      <span class="spec-badge-label">Dyn. Range</span>
+    </div>
+    <div class="glass-card spec-badge">
+      <span class="spec-badge-value">160<small>MP</small></span>
+      <span class="spec-badge-label">Pixel Shift</span>
+    </div>
+    <div class="glass-card spec-badge">
+      <span class="spec-badge-value">15<small>fps</small></span>
+      <span class="spec-badge-label">Burst Rate</span>
+    </div>
+  </div>
+
+  <!-- BEAT 4: Autofocus — centered top -->
+  <div id="af-text" class="story-text">
+    <div class="story-inner center top">
+      <div class="tag">Autofocus</div>
+      <p class="sub-heading">Smart, speedy</p>
+      <h2 class="big-heading">Auto<span class="accent">-</span><br>focus</h2>
+      <p class="body-text" style="max-width:500px; margin:0 auto 28px;">
+        Hybrid AF with 425 points covers 100% of the frame. AI subject detection 
+        tracks people, animals, birds and vehicles — even in -7EV darkness.
+      </p>
+    </div>
+  </div>
+
+  <!-- BEAT 5: 8K Cinema — left side -->
+  <div id="cinema-text" class="story-text">
+    <div class="story-inner left">
+      <div class="divider"></div>
+      <div class="tag">Cinema Grade</div>
+      <p class="sub-heading">Cinematic</p>
+      <h2 class="big-heading">8K<span class="accent">.</span></h2>
+      <div class="cinema-specs">
+        <div class="glass-card cinema-spec">
+          <div class="cinema-spec-val">8<small>K</small></div>
+          <div class="cinema-spec-label">RAW Internal</div>
+        </div>
+        <div class="glass-card cinema-spec">
+          <div class="cinema-spec-val">240<small>fps</small></div>
+          <div class="cinema-spec-label">Slow Motion</div>
+        </div>
+        <div class="glass-card cinema-spec">
+          <div class="cinema-spec-val">7<small>stops</small></div>
+          <div class="cinema-spec-label">IBIS</div>
+        </div>
+      </div>
+      <p class="body-text">
+        First APS-C camera with 8K 30p internal recording. ProRes 422 HQ,
+        F-Log2 for 13+ stops of dynamic range in post.
+      </p>
+    </div>
+  </div>
+
+  <!-- BEAT 6: Explore — right side -->
+  <div id="explore-text" class="story-text">
+    <div class="story-inner right">
+      <div class="tag">Interactive</div>
+      <p class="sub-heading">See every detail</p>
+      <h2 class="big-heading">3D<br>Gallery<span class="accent">.</span></h2>
+      <p class="body-text">
+        Rotate, zoom and inspect every curve, control and connector.
+        The X-H2 in full 3D — engineered beauty at your fingertips.
+      </p>
+      <button id="btn-explore" class="btn-primary btn-explore">
+        Enter Gallery
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-opacity="0.4"/>
+          <path d="M6 8h4M8 6l2 2-2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SCROLL SPACER SECTIONS  ← invisible, just height
+       These give the page its scroll length.
+       IDs must match getElementById() calls in main.js.
+  ════════════════════════════════════════════════ -->
+  <main>
+    <section id="hero"        class="beat"></section>
+    <section id="performance" class="beat"></section>
+    <section id="sensor"      class="beat"></section>
+    <section id="video"       class="beat"></section>
+    <section id="ibis"        class="beat"></section>
+    <section id="explore"     class="beat"></section>
+  </main>
+
+  <!-- ════════════════════════════════
+       EXPLORE MODE OVERLAY
+  ════════════════════════════════ -->
+  <div id="explore-overlay" class="explore-overlay hidden">
+    <div class="explore-controls">
+      <button id="btn-exit-explore" class="btn-outline">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Exit Gallery
+      </button>
+    </div>
+    <div class="explore-hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Right-click to pan</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

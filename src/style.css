@@ -1,0 +1,599 @@
+/* ============================================
+   FUJIFILM X-H2 — Premium 3D Scroll Story
+   Clean architecture: fixed canvas + fixed
+   text overlays synced via GSAP ScrollTrigger
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap');
+
+:root {
+  --bg: #e8e4e1;
+  --text: #1a1a1a;
+  --text-light: #5a5a5a;
+  --text-dim: #999;
+  --accent: #5a8f0a;
+  --accent-bright: #6fb30e;
+  --accent-glow: rgba(90, 143, 10, 0.28);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --font: 'DM Sans', -apple-system, sans-serif;
+  --font-display: 'Syne', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* ============================================
+   LOADER
+   ============================================ */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+#loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-inner { text-align: center; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 10px;
+  color: var(--text);
+  margin-bottom: 48px;
+  text-transform: uppercase;
+}
+.loader-bar-track {
+  width: 200px;
+  height: 1px;
+  background: rgba(0,0,0,0.12);
+  margin: 0 auto 16px;
+  overflow: hidden;
+}
+#loader-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+#loader-text {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   CANVAS — Fixed fullscreen, always behind text
+   ============================================ */
+#three-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 1;           /* Behind everything except loader */
+  pointer-events: none; /* Never block scrolling */
+}
+#three-canvas.interactive {
+  pointer-events: auto;
+  z-index: 500;
+  cursor: grab;
+}
+#three-canvas.interactive:active { cursor: grabbing; }
+
+/* ============================================
+   NAVIGATION — Fixed, z-index 50
+   ============================================ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 52px;
+  /* Starts invisible — GSAP sets opacity/transform in intro */
+  opacity: 0;
+  transform: translateY(-16px);
+  /* Subtle gradient so nav text is always readable */
+  background: linear-gradient(to bottom, rgba(232,228,225,0.7) 0%, transparent 100%);
+}
+.logo-fuji {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+  background: var(--accent);
+  padding: 9px 22px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.nav-cta:hover {
+  background: var(--accent-bright);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+/* ============================================
+   SCROLL TRACK — Gives the page scroll length.
+   The canvas & text are all fixed; sections are
+   just invisible spacers that trigger GSAP.
+   ============================================ */
+
+/* Each section creates scroll space */
+.beat {
+  position: relative;
+  z-index: 2;       /* Above canvas, below text overlays */
+  pointer-events: none;
+}
+
+/* Heights define how long each camera move lasts */
+#hero         { height: 100vh; }
+#performance  { height: 260vh; }
+#sensor       { height: 260vh; }
+#video        { height: 350vh; }
+#ibis         { height: 300vh; }
+#explore      { height: 350vh; }
+
+/* ============================================
+   STORY TEXT — All text panels
+   Fixed to viewport. GSAP controls opacity/x/y.
+   Starts invisible (autoAlpha: 0).
+   
+   CRITICAL: use pointer-events: none on wrapper,
+   pointer-events: auto on interactive children.
+   ============================================ */
+.story-text {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  /* All start invisible — GSAP drives them */
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Interactive children inside fixed overlays */
+.story-text a,
+.story-text button {
+  pointer-events: auto;
+}
+
+/* ────────────────────────────────────────────
+   STORY-INNER: layout helpers used inside each
+   .story-text fixed overlay.
+   Keeps all positioning out of HTML inline styles
+   and matches the alignment GSAP expects.
+──────────────────────────────────────────── */
+
+/* Inner wrapper — fills the overlay, flex column */
+.story-inner {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+/* LEFT: model on right, text on left */
+.story-inner.left {
+  align-self: flex-start;
+  margin-left: 5vw;
+  max-width: 400px;
+  text-align: left;
+}
+
+/* RIGHT: model on left, text on right */
+/* RIGHT: model on left, text on right */
+.story-inner.right {
+  align-self: flex-end;
+
+  /* FIX: push content more inside (prevents overflow) */
+  margin-right: clamp(6vw, 8vw, 120px);
+
+  /* FIX: responsive width control */
+  max-width: min(420px, 90vw);
+
+  text-align: right;
+
+  /* small safety padding */
+  padding-right: 12px;
+}
+
+.story-inner.right .divider   { margin-left: auto; }
+.story-inner.right .btn-primary,
+.story-inner.right .btn-outline { align-self: flex-end; }
+.story-inner.right .perf-video-badge { justify-content: flex-end; }
+.story-inner.right .divider   { margin-left: auto; }
+.story-inner.right .btn-primary,
+.story-inner.right .btn-outline { align-self: flex-end; }
+.story-inner.right .perf-video-badge { justify-content: flex-end; }
+
+/* CENTER: horizontally centered, vertically at top (AF beat) */
+.story-inner.center {
+  align-self: center;
+  text-align: center;
+  max-width: 680px;
+}
+.story-inner.center .divider  { margin: 0 auto 20px; }
+.story-inner.center .tag      { display: block; }
+
+/* TOP modifier: push container to top of the overlay */
+.story-text:has(.story-inner.top) {
+  justify-content: flex-start;
+  padding-top: 10vh;
+  align-items: center;
+}
+/* Fallback for browsers without :has() */
+#af-text {
+  justify-content: flex-start;
+  padding-top: 10vh;
+  align-items: center;
+}
+
+/* Power spec badges: fixed bottom-right cluster */
+#power-specs {
+  position: fixed;
+  bottom: 10vh;
+  right: 8vw;
+  z-index: 10;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 440px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Explore text starts translated (GSAP will animate in) */
+#explore-text {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ============================================
+   SCROLL PROMPT
+   ============================================ */
+#scroll-prompt {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+}
+#scroll-prompt span {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+#scroll-prompt svg {
+  display: block;
+  margin: 0 auto;
+  color: var(--accent);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+/* ============================================
+   TYPOGRAPHY SYSTEM
+   ============================================ */
+.tag {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.big-heading {
+  font-family: var(--font-display);
+
+  font-size: clamp(3.4rem, 7.5vw, 5.5rem);
+
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -2.5px;
+  color: var(--text);
+  margin-bottom: 22px;
+
+  /* ✅ FIX: natural wrapping only */
+  word-break: normal;
+  overflow-wrap: normal;
+
+  /* ✅ prevents weird splitting */
+  hyphens: none;
+
+  /* keeps clean line breaks */
+  white-space: normal;
+  
+}
+
+.big-heading .accent { color: var(--accent); }
+
+.sub-heading {
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--text-light);
+  letter-spacing: -0.2px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.body-text {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  margin-bottom: 28px;
+  font-weight: 400;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 34px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+.btn-primary:hover {
+  background: var(--accent-bright);
+  box-shadow: 0 6px 28px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+.btn-outline:hover {
+  background: white;
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.btn-explore {
+  padding: 16px 44px;
+  font-size: 0.86rem;
+}
+
+/* ============================================
+   GLASS CARD (used for spec badges etc.)
+   ============================================ */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.glass-card:hover {
+  background: rgba(255,255,255,0.8);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.09);
+  transform: translateY(-3px);
+}
+
+/* ============================================
+   SPEC BADGES
+   ============================================ */
+.spec-badge {
+  width: 110px;
+}
+.spec-badge-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.spec-badge-value small {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.spec-badge-label {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   CINEMA SPECS (8K section)
+   ============================================ */
+.cinema-specs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.cinema-spec {
+  padding: 14px 18px;
+  text-align: center;
+}
+.cinema-spec-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+.cinema-spec-val small {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cinema-spec-label {
+  font-size: 0.58rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ============================================
+   PERF VIDEO ROW
+   ============================================ */
+.perf-video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color 0.3s;
+  pointer-events: auto;
+}
+.perf-video-badge:hover { color: var(--accent); }
+
+/* ============================================
+   EXPLORE OVERLAY — Above canvas in explore mode
+   ============================================ */
+.explore-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 32px;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.explore-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.explore-controls {
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+.explore-hint {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   DIVIDER LINE (decorative)
+   ============================================ */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* Right-aligned divider */
+.story-text[style*="flex-end"] .divider,
+#perf-text .divider,
+#explore-text .divider {
+  margin-left: auto;
+}
+
+/* Centered divider */
+#af-text .divider { margin: 0 auto 20px; }
+
+/* ============================================
+   RESPONSIVE — TABLET (hide nav links only)
+   ============================================ */
+@media (max-width: 1024px) {
+  .nav-links, .nav-cta { display: none; }
+  #navbar { padding: 18px 28px; }
+}

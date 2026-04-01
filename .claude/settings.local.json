@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Lenovo/.agents/skills/playwright/**)",
+      "Bash(node run.js \":*)"
+    ]
+  }
+}

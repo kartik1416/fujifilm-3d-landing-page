@@ -1,0 +1,204 @@
+/* ============================================
+   FUJIFILM X-H2 — MOBILE-ONLY STYLES
+   Only loaded when viewport <= 768px.
+   Imported conditionally via main.js.
+   Desktop/tablet CSS is completely untouched.
+   ============================================ */
+
+/* ── SECTION HEIGHTS — shorter scroll on mobile ── */
+#hero         { height: 100vh; }
+#performance  { height: 200vh; }
+#sensor       { height: 200vh; }
+#video        { height: 250vh; }
+#ibis         { height: 220vh; }
+#explore      { height: 250vh; }
+
+/* ── NAVBAR — compact ── */
+.nav-links, .nav-cta { display: none; }
+#navbar {
+  padding: 14px 18px;
+  background: linear-gradient(to bottom, rgba(232,228,225,0.85) 0%, transparent 100%);
+}
+.logo-fuji {
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+}
+
+/* ── TYPOGRAPHY — scale down ── */
+.big-heading {
+  font-size: clamp(2.4rem, 10vw, 3.6rem);
+  letter-spacing: -1.5px;
+  margin-bottom: 14px;
+}
+.sub-heading {
+  font-size: 0.85rem;
+}
+.body-text {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+.tag {
+  font-size: 0.52rem;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+/* ── TEXT LAYOUT ──
+   On mobile, model is centered in upper portion of screen.
+   All text goes to the bottom so it doesn't cover the 3D model.
+   Everything is left-aligned for readability on narrow screens.
+   ──────────────────────────────────────────── */
+.story-text {
+  justify-content: flex-end;
+  padding-bottom: 5vh;
+  padding-left: 5vw;
+  padding-right: 5vw;
+}
+
+.story-inner {
+  max-width: 100% !important;
+}
+
+.story-inner.left,
+.story-inner.right,
+.story-inner.center {
+  align-self: flex-start;
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+  padding-right: 0;
+  max-width: 100%;
+}
+
+/* Reset right-aligned elements to left */
+.story-inner.right .divider,
+.story-inner.right .btn-primary,
+.story-inner.right .btn-outline,
+.story-inner.right .perf-video-badge {
+  margin-left: 0;
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+.story-inner.right .divider {
+  margin-left: 0;
+}
+
+/* ── AF TEXT (beat 4) — bottom-left on mobile ── */
+#af-text {
+  justify-content: flex-end;
+  padding-top: 0;
+  padding-bottom: 5vh;
+  align-items: flex-start;
+}
+#af-text .story-inner.center {
+  text-align: left;
+  align-self: flex-start;
+}
+#af-text .body-text {
+  margin: 0 0 18px;
+  max-width: 100% !important;
+}
+
+/* ── POWER SPECS — compact row at bottom ── */
+#power-specs {
+  position: fixed;
+  bottom: 2vh;
+  left: 5vw;
+  right: auto;
+  top: auto;
+  max-width: 90vw;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.spec-badge {
+  width: 72px;
+  padding: 10px 8px;
+}
+.spec-badge-value {
+  font-size: 1.1rem;
+}
+.spec-badge-label {
+  font-size: 0.48rem;
+}
+
+/* ── CINEMA SPECS — compact horizontal ── */
+.cinema-specs {
+  flex-direction: row;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.cinema-spec {
+  padding: 10px 12px;
+}
+.cinema-spec-val {
+  font-size: 0.95rem;
+}
+.cinema-spec-label {
+  font-size: 0.48rem;
+}
+
+/* ── BUTTONS — smaller ── */
+.btn-primary {
+  padding: 11px 24px;
+  font-size: 0.75rem;
+}
+.btn-explore {
+  padding: 12px 28px;
+  font-size: 0.78rem;
+}
+.btn-outline {
+  padding: 8px 18px;
+  font-size: 0.68rem;
+}
+
+/* ── GLASS CARDS ── */
+.glass-card {
+  border-radius: 10px;
+  padding: 14px 12px;
+}
+
+/* ── PERF VIDEO BADGE ── */
+.perf-video-badge {
+  font-size: 0.68rem;
+}
+.perf-video-badge svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ── SCROLL PROMPT ── */
+#scroll-prompt { bottom: 24px; }
+#scroll-prompt span {
+  font-size: 0.5rem;
+  letter-spacing: 2px;
+}
+
+/* ── EXPLORE OVERLAY ── */
+.explore-overlay { padding: 16px 18px; }
+.explore-hint {
+  font-size: 0.5rem;
+  letter-spacing: 1.5px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 30px;
+  margin-bottom: 14px;
+}
+
+/* ============================================
+   SMALL PHONES (< 400px)
+   ============================================ */
+@media (max-width: 400px) {
+  .big-heading {
+    font-size: clamp(2rem, 11vw, 2.8rem);
+  }
+  .story-text {
+    padding-bottom: 4vh;
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+  .cinema-specs { gap: 6px; }
+  .spec-badge { width: 64px; padding: 8px 6px; }
+}
